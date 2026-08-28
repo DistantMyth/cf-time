@@ -1,0 +1,169 @@
+{
+  "name": "cf-time",
+  "displayName": "CF-Time: Codeforces Time Estimator & Test Runner",
+  "description": "Benchmark your PC against Codeforces servers and get accurate estimated CF execution times for your CP solutions with CPH-style test management.",
+  "version": "0.1.0",
+  "publisher": "cf-time",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DistantMyth/cf-time.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Testing"
+  ],
+  "keywords": [
+    "codeforces",
+    "competitive-programming",
+    "cph",
+    "time-complexity",
+    "benchmark",
+    "testing"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onLanguage:c",
+    "onLanguage:python",
+    "onLanguage:java",
+    "onLanguage:rust",
+    "onCommand:cf-time.runTests",
+    "onCommand:cf-time.benchmark",
+    "onView:cfTimeView"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cfTimeContainer",
+          "title": "CF-Time",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "cfTimeContainer": [
+        {
+          "type": "webview",
+          "id": "cfTimeView",
+          "name": "CF-Time Runner"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "cf-time.runTests",
+        "title": "CF-Time: Run All Test Cases",
+        "icon": "$(play)"
+      },
+      {
+        "command": "cf-time.addTestCase",
+        "title": "CF-Time: Add Test Case",
+        "icon": "$(add)"
+      },
+      {
+        "command": "cf-time.benchmark",
+        "title": "CF-Time: Benchmark PC vs Codeforces",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "cf-time.importFromCph",
+        "title": "CF-Time: Import Test Cases from CPH (.cph/)",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "cf-time.clearTests",
+        "title": "CF-Time: Delete All Test Cases for Current File",
+        "icon": "$(trash)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cf-time.runTests",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "cf-time.benchmark",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c"
+      },
+      {
+        "command": "cf-time.addTestCase",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "CF-Time Configuration",
+      "properties": {
+        "cfTime.cpp.compiler": {
+          "type": "string",
+          "default": "g++",
+          "description": "C++ Compiler command (e.g. g++, clang++)"
+        },
+        "cfTime.cpp.compileFlags": {
+          "type": "string",
+          "default": "-O3 -std=c++20",
+          "description": "Compilation flags for C++ programs (Codeforces standard is -O3 or -O2)"
+        },
+        "cfTime.python.command": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python interpreter command (e.g. python3, pypy3)"
+        },
+        "cfTime.java.compiler": {
+          "type": "string",
+          "default": "javac",
+          "description": "Java compiler command"
+        },
+        "cfTime.java.runner": {
+          "type": "string",
+          "default": "java",
+          "description": "Java runner command"
+        },
+        "cfTime.defaultTimeLimit": {
+          "type": "number",
+          "default": 1000,
+          "description": "Default problem time limit in milliseconds (Codeforces standard is 1000ms or 2000ms)"
+        },
+        "cfTime.checkFloats": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow float comparison with standard epsilon tolerance"
+        },
+        "cfTime.floatEpsilon": {
+          "type": "number",
+          "default": 1e-6,
+          "description": "Tolerance for floating point comparison"
+        },
+        "cfTime.saveTestsInWorkspace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save test cases in `.cftime/` folder within the workspace"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "node build.js",
+    "package": "node build.js --production",
+    "test": "node test/runTests.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,11 @@
+.vscode/**
+.vscode-test/**
+src/**
+test/**
+.cftime/**
+.cph/**
+tsconfig.json
+build.js
+*.log
+.gitignore
+node_modules/**

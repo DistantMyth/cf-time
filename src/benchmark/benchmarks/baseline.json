@@ -1,0 +1,48 @@
+{
+  "targetJudge": "Codeforces Linux 64-bit Judge Server (GCC 13/14 -O3)",
+  "referenceScore": 1000,
+  "kernels": [
+    {
+      "id": "alu_bitwise",
+      "name": "ALU & Bitwise Operations",
+      "description": "10^8 64-bit integer bit-shifts, XOR, and additions simulating tight loop math",
+      "weight": 0.25,
+      "cfBaselineMs": 265.0
+    },
+    {
+      "id": "modulo_64bit",
+      "name": "64-bit Modulo Arithmetic",
+      "description": "2x10^7 modulo 10^9+7 multiplication and sum operations (ALU latency)",
+      "weight": 0.20,
+      "cfBaselineMs": 95.0
+    },
+    {
+      "id": "random_memory",
+      "name": "Random Memory Latency",
+      "description": "10^7 pointer-chasing hops across 32MB buffer simulating graph/tree cache misses",
+      "weight": 0.25,
+      "cfBaselineMs": 1350.0
+    },
+    {
+      "id": "sequential_memory",
+      "name": "Sequential Memory Bandwidth",
+      "description": "5x10^7 integer stream traversal (200MB) for cache-friendly array/DP scans",
+      "weight": 0.10,
+      "cfBaselineMs": 22.0
+    },
+    {
+      "id": "std_sort",
+      "name": "Sorting & Branch Prediction",
+      "description": "std::sort on 2x10^6 random 64-bit integers",
+      "weight": 0.15,
+      "cfBaselineMs": 170.0
+    },
+    {
+      "id": "recursion_stack",
+      "name": "Recursion & Call Stack",
+      "description": "Deep recursive branching simulating tree DFS and recursion overhead",
+      "weight": 0.05,
+      "cfBaselineMs": 3.2
+    }
+  ]
+}
